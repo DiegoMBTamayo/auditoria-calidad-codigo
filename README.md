@@ -7,7 +7,7 @@
 
 Sistema híbrido que, dado el código fuente de un programa, responde tres preguntas:
 
-1. **¿Fue generado con IA?** (indicios estadísticos, nunca una prueba de autoría)
+1. **¿Fue generado con IA?** 
 2. **¿Tiene errores o vulnerabilidades?**
 3. **¿Contiene malas prácticas de programación?**
 
@@ -54,7 +54,7 @@ flowchart LR
 Requisito: **Python 3.8 o superior**. No hay que instalar nada más (solo usa la biblioteca estándar).
 
 ```bash
-git clone https://github.com/<TU_USUARIO>/auditoria-calidad-codigo.git
+git clone https://github.com/DiegoMBTamayo/auditoria-calidad-codigo.git
 cd auditoria-calidad-codigo
 python herramienta/auditor_codigo.py muestras/muestra_2_errores_y_malas_practicas.py
 ```
@@ -160,7 +160,7 @@ Copia los archivos `.py` de primer nivel de la biblioteca estándar con 80 a 600
 ```text
 Bernal Tamayo, D. M. (2026). Auditoría de calidad de código fuente: un sistema híbrido
 de herramienta, prompts y skill. Universidad Nacional de Ingeniería.
-https://github.com/<TU_USUARIO>/auditoria-calidad-codigo
+https://github.com/DiegoMBTamayo/auditoria-calidad-codigo
 ```
 
 GitHub también ofrece el botón **"Cite this repository"** a partir de [`CITATION.cff`](CITATION.cff).
