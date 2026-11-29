@@ -1,0 +1,86 @@
+[
+  {
+    "archivo": "muestras/muestra_1_estilo_ia.py",
+    "lineas": 100,
+    "ia": {
+      "puntaje": 80,
+      "nivel": "ALTO",
+      "evidencias": [
+        {
+          "indicador": "Comentarios redundantes",
+          "peso": 20,
+          "detalle": "10 de 11 comentarios solo describen la línea siguiente (p. ej. 'Check if the list is empty')."
+        },
+        {
+          "indicador": "Docstring en el 100% de las funciones",
+          "peso": 10,
+          "detalle": "5 de 5 funciones documentadas, sin excepción."
+        },
+        {
+          "indicador": "Docstrings con plantilla Args/Returns",
+          "peso": 10,
+          "detalle": "4 docstrings siguen la misma estructura de secciones."
+        },
+        {
+          "indicador": "Anotaciones de tipo exhaustivas",
+          "peso": 10,
+          "detalle": "Todas las funciones tienen tipos en parámetros y retorno."
+        },
+        {
+          "indicador": "Frases típicas de asistente",
+          "peso": 10,
+          "detalle": "Aparecen: 'example usage', 'main function'."
+        },
+        {
+          "indicador": "Estructura de manual",
+          "peso": 5,
+          "detalle": "Define main() y el guard __main__ con varias funciones pequeñas."
+        },
+        {
+          "indicador": "Sin huellas humanas",
+          "peso": 10,
+          "detalle": "Sin TODO/FIXME, sin código comentado, sin espacios sobrantes ni prints de depuración en un archivo de tamaño considerable."
+        },
+        {
+          "indicador": "Nombres uniformes y descriptivos",
+          "peso": 5,
+          "detalle": "Longitud media 13.1 caracteres, 100% snake_case, sin abreviaturas."
+        }
+      ]
+    },
+    "hallazgos": [
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P03-funcion-sin-uso",
+        "severidad": "BAJA",
+        "linea": 26,
+        "mensaje": "La función 'find_highest_grade' no se invoca en ningún punto (código muerto).",
+        "sugerencia": "Eliminarla o cubrirla con pruebas si es parte de una API pública."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 56,
+        "mensaje": "Literal 18 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 58,
+        "mensaje": "Literal 14 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 60,
+        "mensaje": "Literal 11 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "archivo": "muestras/muestra_3_codigo_humano_correcto.py",
+    "lineas": 32,
+    "ia": {
+      "puntaje": 5,
+      "nivel": "BAJO",
+      "evidencias": [
+        {
+          "indicador": "Estructura de manual",
+          "peso": 5,
+          "detalle": "Define main() y el guard __main__ con varias funciones pequeñas."
+        }
+      ]
+    },
+    "hallazgos": [
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 15,
+        "mensaje": "La función pública 'total_con_igv' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 26,
+        "mensaje": "La función pública 'main' no tiene docstring.",
+        "sugerencia": ""
+      }
+    ]
+  }
+]

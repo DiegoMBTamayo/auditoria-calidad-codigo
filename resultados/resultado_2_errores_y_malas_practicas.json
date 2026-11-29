@@ -1,0 +1,461 @@
+[
+  {
+    "archivo": "muestras/muestra_2_errores_y_malas_practicas.py",
+    "lineas": 77,
+    "ia": {
+      "puntaje": 0,
+      "nivel": "BAJO",
+      "evidencias": []
+    },
+    "hallazgos": [
+      {
+        "pilar": "ERRORES",
+        "regla": "V07-secreto-en-codigo",
+        "severidad": "ALTA",
+        "linea": 6,
+        "mensaje": "Credencial incrustada en el código ('password').",
+        "sugerencia": "Leerla de variables de entorno o de un gestor de secretos."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "V06-inyeccion-sql",
+        "severidad": "ALTA",
+        "linea": 19,
+        "mensaje": "Consulta SQL construida por concatenación/formato: vulnerable a inyección SQL.",
+        "sugerencia": "Usar consultas parametrizadas: execute(sql, (valor,))."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E02-uso-antes-de-asignar",
+        "severidad": "ALTA",
+        "linea": 25,
+        "mensaje": "En 'calcular', la variable 'total' se lee (línea 25) antes de asignarse (línea 26): posible UnboundLocalError / variable sin inicializar.",
+        "sugerencia": "Inicializar la variable antes de usarla."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E05-division-por-cero",
+        "severidad": "ALTA",
+        "linea": 27,
+        "mensaje": "División entre la constante 0: ZeroDivisionError seguro.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "V02-inyeccion-de-comandos",
+        "severidad": "ALTA",
+        "linea": 30,
+        "mensaje": "Ejecución de comandos mediante shell: riesgo de inyección de comandos.",
+        "sugerencia": "subprocess.run([...], shell=False) con lista de argumentos."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "V01-eval-exec",
+        "severidad": "ALTA",
+        "linea": 31,
+        "mensaje": "Uso de eval(): permite ejecución arbitraria de código.",
+        "sugerencia": "Usar ast.literal_eval o una estructura de despacho."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E02-uso-antes-de-asignar",
+        "severidad": "ALTA",
+        "linea": 48,
+        "mensaje": "En 'calcular2', la variable 'total' se lee (línea 48) antes de asignarse (línea 49): posible UnboundLocalError / variable sin inicializar.",
+        "sugerencia": "Inicializar la variable antes de usarla."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E05-division-por-cero",
+        "severidad": "ALTA",
+        "linea": 50,
+        "mensaje": "División entre la constante 0: ZeroDivisionError seguro.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E01-nombre-no-definido",
+        "severidad": "ALTA",
+        "linea": 74,
+        "mensaje": "El nombre 'usuario_actual' se usa pero nunca se define: provocará NameError.",
+        "sugerencia": "Definirlo, importarlo o corregir el error tipográfico."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E03-argumento-mutable-por-defecto",
+        "severidad": "MEDIA",
+        "linea": 9,
+        "mensaje": "La función 'procesarDatos' usa un valor mutable por defecto; se comparte entre llamadas.",
+        "sugerencia": "Usar None y crear la estructura dentro de la función."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E09-codigo-inalcanzable",
+        "severidad": "MEDIA",
+        "linea": 33,
+        "mensaje": "Código posterior a return/raise/break/continue: nunca se ejecuta.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P18-archivo-sin-with",
+        "severidad": "MEDIA",
+        "linea": 36,
+        "mensaje": "open() sin 'with': el archivo puede quedar abierto ante una excepción.",
+        "sugerencia": "Usar 'with open(...) as f:'."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E04-except-desnudo",
+        "severidad": "MEDIA",
+        "linea": 39,
+        "mensaje": "'except:' captura todo (incluso KeyboardInterrupt/SystemExit) y oculta fallos.",
+        "sugerencia": "Capturar excepciones concretas."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P14-excepcion-silenciada",
+        "severidad": "MEDIA",
+        "linea": 39,
+        "mensaje": "Excepción amplia capturada y descartada (pass): oculta fallos.",
+        "sugerencia": "Registrar el error o capturar un tipo específico."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P13-codigo-duplicado",
+        "severidad": "MEDIA",
+        "linea": 45,
+        "mensaje": "Funciones estructuralmente idénticas (solo cambian los nombres): calcular, calcular2.",
+        "sugerencia": "Unificarlas en una sola función parametrizada."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P07-anidamiento-profundo",
+        "severidad": "MEDIA",
+        "linea": 52,
+        "mensaje": "'descuento' anida 5 niveles (máx. 3).",
+        "sugerencia": "Usar retorno temprano para aplanar."
+      },
+      {
+        "pilar": "ERRORES",
+        "regla": "E08-bucle-infinito",
+        "severidad": "MEDIA",
+        "linea": 67,
+        "mensaje": "'while True' sin break/return/raise: bucle infinito.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P17-uso-de-global",
+        "severidad": "MEDIA",
+        "linea": 71,
+        "mensaje": "Estado global mutable (dias): acopla y dificulta las pruebas.",
+        "sugerencia": "Pasar valores por parámetro o encapsular en una clase."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P20-sombrea-builtin",
+        "severidad": "MEDIA",
+        "linea": 72,
+        "mensaje": "La variable 'list' oculta una función integrada de Python.",
+        "sugerencia": "Renombrarla."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P02-import-sin-usar",
+        "severidad": "BAJA",
+        "linea": 1,
+        "mensaje": "Import 'sys' nunca se utiliza (código basura).",
+        "sugerencia": "Eliminarlo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P01-import-comodin",
+        "severidad": "BAJA",
+        "linea": 4,
+        "mensaje": "'from os.path import *' contamina el espacio de nombres.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 9,
+        "mensaje": "La función pública 'procesarDatos' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P10-nombre-no-pep8",
+        "severidad": "BAJA",
+        "linea": 9,
+        "mensaje": "'procesarDatos' usa camelCase; PEP 8 pide snake_case.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P19-range-len",
+        "severidad": "BAJA",
+        "linea": 10,
+        "mensaje": "Iteración 'for i in range(len(x))' no pythónica.",
+        "sugerencia": "Usar 'for item in x' o enumerate()."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 12,
+        "mensaje": "Literal 1.18 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P22-print-de-depuracion",
+        "severidad": "BAJA",
+        "linea": 13,
+        "mensaje": "print() dentro de 'procesarDatos': probable traza de depuración.",
+        "sugerencia": "Usar el módulo logging."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P03-funcion-sin-uso",
+        "severidad": "BAJA",
+        "linea": 16,
+        "mensaje": "La función 'login' no se invoca en ningún punto (código muerto).",
+        "sugerencia": "Eliminarla o cubrirla con pruebas si es parte de una API pública."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 16,
+        "mensaje": "La función pública 'login' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P03-funcion-sin-uso",
+        "severidad": "BAJA",
+        "linea": 22,
+        "mensaje": "La función 'calcular' no se invoca en ningún punto (código muerto).",
+        "sugerencia": "Eliminarla o cubrirla con pruebas si es parte de una API pública."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 22,
+        "mensaje": "La función pública 'calcular' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P04-variable-sin-uso",
+        "severidad": "BAJA",
+        "linea": 25,
+        "mensaje": "En 'calcular', la variable 'promedio' se asigna pero jamás se usa.",
+        "sugerencia": "Eliminarla."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P03-funcion-sin-uso",
+        "severidad": "BAJA",
+        "linea": 29,
+        "mensaje": "La función 'ejecutar' no se invoca en ningún punto (código muerto).",
+        "sugerencia": "Eliminarla o cubrirla con pruebas si es parte de una API pública."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 29,
+        "mensaje": "La función pública 'ejecutar' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P21-nombre-poco-descriptivo",
+        "severidad": "BAJA",
+        "linea": 31,
+        "mensaje": "Nombre de una letra 'r' sin significado.",
+        "sugerencia": "Usar un nombre que exprese la intención."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P22-print-de-depuracion",
+        "severidad": "BAJA",
+        "linea": 33,
+        "mensaje": "print() dentro de 'ejecutar': probable traza de depuración.",
+        "sugerencia": "Usar el módulo logging."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P03-funcion-sin-uso",
+        "severidad": "BAJA",
+        "linea": 35,
+        "mensaje": "La función 'leer' no se invoca en ningún punto (código muerto).",
+        "sugerencia": "Eliminarla o cubrirla con pruebas si es parte de una API pública."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 35,
+        "mensaje": "La función pública 'leer' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P12-codigo-comentado",
+        "severidad": "BAJA",
+        "linea": 41,
+        "mensaje": "Código desactivado en comentario: 'datos = json.loads(open(\"backup.json\").read())'.",
+        "sugerencia": "Eliminarlo (para eso existe git)."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P12-codigo-comentado",
+        "severidad": "BAJA",
+        "linea": 42,
+        "mensaje": "Código desactivado en comentario: 'print(datos)'.",
+        "sugerencia": "Eliminarlo (para eso existe git)."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P03-funcion-sin-uso",
+        "severidad": "BAJA",
+        "linea": 45,
+        "mensaje": "La función 'calcular2' no se invoca en ningún punto (código muerto).",
+        "sugerencia": "Eliminarla o cubrirla con pruebas si es parte de una API pública."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 45,
+        "mensaje": "La función pública 'calcular2' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P04-variable-sin-uso",
+        "severidad": "BAJA",
+        "linea": 48,
+        "mensaje": "En 'calcular2', la variable 'promedio' se asigna pero jamás se usa.",
+        "sugerencia": "Eliminarla."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P03-funcion-sin-uso",
+        "severidad": "BAJA",
+        "linea": 52,
+        "mensaje": "La función 'descuento' no se invoca en ningún punto (código muerto).",
+        "sugerencia": "Eliminarla o cubrirla con pruebas si es parte de una API pública."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P08-demasiados-parametros",
+        "severidad": "BAJA",
+        "linea": 52,
+        "mensaje": "'descuento' recibe 6 parámetros (máx. 5).",
+        "sugerencia": "Agrupar en un objeto/dataclass."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 52,
+        "mensaje": "La función pública 'descuento' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 55,
+        "mensaje": "Literal 10 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 58,
+        "mensaje": "Literal 20240101 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 59,
+        "mensaje": "Literal 0.73 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 60,
+        "mensaje": "Literal 0.81 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 61,
+        "mensaje": "Literal 0.85 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 62,
+        "mensaje": "Literal 0.9 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 63,
+        "mensaje": "Literal 0.95 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P03-funcion-sin-uso",
+        "severidad": "BAJA",
+        "linea": 66,
+        "mensaje": "La función 'espera' no se invoca en ningún punto (código muerto).",
+        "sugerencia": "Eliminarla o cubrirla con pruebas si es parte de una API pública."
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 66,
+        "mensaje": "La función pública 'espera' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P09-sin-docstring",
+        "severidad": "BAJA",
+        "linea": 70,
+        "mensaje": "La función pública 'main' no tiene docstring.",
+        "sugerencia": ""
+      },
+      {
+        "pilar": "MALAS_PRACTICAS",
+        "regla": "P11-numero-magico",
+        "severidad": "BAJA",
+        "linea": 74,
+        "mensaje": "Literal 30 sin nombre (1 aparición/es).",
+        "sugerencia": "Extraerlo a una constante con nombre significativo."
+      }
+    ]
+  }
+]

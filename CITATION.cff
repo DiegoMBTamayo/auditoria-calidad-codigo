@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usas este trabajo, cítalo como se indica."
+title: "Auditoría de calidad de código fuente: un sistema híbrido de herramienta, prompts y skill"
+type: software
+authors:
+  - family-names: "Bernal Tamayo"
+    given-names: "Diego Miguel"
+    affiliation: "Universidad Nacional de Ingeniería"
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/<TU_USUARIO>/auditoria-calidad-codigo"
+keywords:
+  - calidad de software
+  - análisis estático
+  - código generado por IA
+  - ingeniería de prompts
