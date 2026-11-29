@@ -8,7 +8,7 @@ authors:
     affiliation: "Universidad Nacional de Ingeniería"
 date-released: 2026-11-29
 license: MIT
-repository-code: "https://github.com/<TU_USUARIO>/auditoria-calidad-codigo"
+repository-code: "https://github.com/DiegoMBTamayo/auditoria-calidad-codigo"
 keywords:
   - calidad de software
   - análisis estático
